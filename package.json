@@ -1,0 +1,27 @@
+{
+  "name": "ai-companions",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/designagune/ai-companions.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/designagune/ai-companions/issues"
+  },
+  "homepage": "https://github.com/designagune/ai-companions#readme",
+  "dependencies": {
+    "@upstash/redis": "^1.41.1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/avatar.js": {
+      "includeFiles": "public/lumi/**"
+    }
+  }
+}

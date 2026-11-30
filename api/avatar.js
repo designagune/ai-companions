@@ -2,6 +2,8 @@ import { redis } from '../lib/redis.js';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+const VALID_AGENTS = ['lumi', 'rami'];
+
 const LUMI_ASSETS = {
   idle: 'lumi_idle_animated_v4.svg',
   talking: 'lumi_talking_animated.svg',
@@ -13,10 +15,23 @@ const LUMI_ASSETS = {
   error: 'lumi_error_animated_v3.svg'
 };
 
+const RAMI_ASSETS = {
+  idle: 'rami_idle_animated.svg',
+  talking: 'rami_talking_animated.svg',
+  thinking: 'rami_thinking_animated.svg',
+  working: 'rami_working_terminal.svg',
+  completed: 'rami_completed_animated.svg',
+  sleeping: 'rami_offline_animated.svg',
+  offline: 'rami_offline_animated.svg',
+  error: 'rami_error_animated.svg'
+};
+
+const ASSETS = { lumi: LUMI_ASSETS, rami: RAMI_ASSETS };
+
 export default async function handler(req, res) {
   const agent = req.query.agent;
 
-  if (agent !== 'lumi') {
+  if (!agent || !VALID_AGENTS.includes(agent)) {
     return res.status(400).json({ error: 'Invalid agent' });
   }
 
@@ -24,11 +39,11 @@ export default async function handler(req, res) {
     const data = await redis.get(`agent:${agent}:status`);
     const status = data?.status ?? 'offline';
 
-    const filename =
-      LUMI_ASSETS[status] ?? LUMI_ASSETS.offline;
+    const assets = ASSETS[agent];
+    const filename = assets[status] ?? assets.offline;
 
     const svg = await readFile(
-      path.join(process.cwd(), 'public', 'lumi', filename),
+      path.join(process.cwd(), 'public', agent, filename),
       'utf8'
     );
 
